@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FluidLab — smoke and fire simulation for After Effects</title>
-<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" href="images/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<link rel="manifest" href="images/site.webmanifest?v=2">
 <meta name="description" content="FluidLab is a free After Effects effect that simulates smoke and fire. Your layers are the fuel and the obstacles: text, shapes, and footage emit smoke, burn, burst, and push it around.">
 <meta name="theme-color" content="#1E2024">
 <meta property="og:type" content="website">
@@ -27,13 +30,10 @@
         --text: #DDD;
         --text-strong: #FFF;
         --muted: #9BA1AA;
-        --accent: #4DA6FF;
-        --accent-hover: #74BAFF;
-        --on-accent: #0B1A2B;
+        --accent: #5FD3B0;
+        --accent-hover: #84E0C4;
+        --on-accent: #0A1410;
         --gold: #FFC53D;
-        /* the logo's digits: green ones, off-white zeros */
-        --logo-green: #5FD3B0;
-        --logo-white: #F2F3F1;
     }
     * { box-sizing: border-box; }
     html { overflow-x: clip; }
@@ -67,15 +67,9 @@
         align-items: center;
         text-align: center;
     }
-    .mark { width: 112px; height: 112px; }
-    h1 {
-        margin: 18px -0.3em 0 0;   /* cancel the trailing letter-spacing so it centers */
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: 0.3em;
-        line-height: 1.2;
-        color: var(--text-strong);
-    }
+    h1 { margin: 0; line-height: 0; }
+    /* the wordmark's box includes the plume above and the pill's bloom: pull the page into it */
+    .wordmark { width: min(384px, 82vw); height: auto; margin: -8px 0 -24px; }
     .tagline {
         margin: 12px 0 0;
         color: #B4B9C1;
@@ -101,17 +95,17 @@
         line-height: 1.4;
         padding: 12px 32px;
         text-decoration: none;
-        box-shadow: 0 6px 24px rgba(77, 166, 255, 0.25);
+        box-shadow: 0 6px 24px rgba(95, 211, 176, 0.25);
         transition: background-color 120ms, box-shadow 120ms, transform 120ms;
         white-space: nowrap;
     }
     .btn:hover {
         background: var(--accent-hover);
         color: var(--on-accent);
-        box-shadow: 0 8px 32px rgba(77, 166, 255, 0.4);
+        box-shadow: 0 8px 32px rgba(95, 211, 176, 0.4);
         transform: translateY(-1px);
     }
-    .btn:active { transform: none; box-shadow: 0 4px 16px rgba(77, 166, 255, 0.25); }
+    .btn:active { transform: none; box-shadow: 0 4px 16px rgba(95, 211, 176, 0.25); }
     /* the other platform's button: outlined, so the visitor's own stands out */
     .btn.btn-secondary {
         background: transparent;
@@ -119,7 +113,7 @@
         box-shadow: inset 0 0 0 1px var(--accent);
     }
     .btn.btn-secondary:hover {
-        background: rgba(77, 166, 255, 0.12);
+        background: rgba(95, 211, 176, 0.12);
         color: var(--text-strong);
         box-shadow: inset 0 0 0 1px var(--accent-hover);
     }
@@ -288,15 +282,13 @@
         width: 28px;
         height: 28px;
         border-radius: 50%;
-        background: var(--c);
+        background: var(--accent);
         color: var(--on-accent);
         font-size: 14px;
         font-weight: 700;
         line-height: 28px;
         text-align: center;
     }
-    .steps li:nth-child(odd) { --c: var(--logo-green); }
-    .steps li:nth-child(even) { --c: var(--logo-white); }
 
     .callout {
         margin: 28px 0 0;
@@ -437,8 +429,7 @@
 <body>
 <div class="wrap">
     <header class="hero">
-        <img class="mark" src="images/logo.svg" alt="" width="112" height="112">
-        <h1>FLUIDLAB</h1>
+        <h1><img class="wordmark" src="images/wordmark.svg" alt="FluidLab" width="384" height="230"></h1>
         <p class="tagline">Simulate smoke and fire inside After Effects</p>
         <div class="buttons" id="buttons">
             <a class="btn" id="dl-mac" href="https://github.com/tlatvys-ac/fluidlab-app/releases/latest/download/FluidLab-0.1.40-mac.pkg">
